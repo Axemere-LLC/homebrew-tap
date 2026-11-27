@@ -5,13 +5,13 @@
 class MvgcGateway < Formula
   desc "Axemere AI Gateway — self-hosted AI API governance gateway"
   homepage "https://axemere.ai"
-  version "1.10.2"
+  version "1.10.3"
   license "Proprietary"
   depends_on :macos
 
   if Hardware::CPU.arm?
-    url "https://github.com/Axemere-LLC/mvgc-releases/releases/download/v1.10.2/mvgc-gateway_1.10.2_darwin_arm64.tar.gz"
-    sha256 "beb33e61bddbb1ec1b0debc6197ab50e4ea2f82133501f719b3368e0642d0c52"
+    url "https://github.com/Axemere-LLC/mvgc-releases/releases/download/v1.10.3/mvgc-gateway_1.10.3_darwin_arm64.tar.gz"
+    sha256 "ae450b8e20635e624adff4a99a31a84f78a3f53e64c1804c20d5c77964eb99bf"
 
     define_method(:install) do
       bin.install "mvgc-gateway"
@@ -75,8 +75,10 @@ class MvgcGateway < Formula
       Workload seed file installed at:
         #{var}/mvgc/configs/workloads/workloads.yaml
 
-      Edit the config file to set your DATABASE_URL, MVGC_ADMIN_TOKEN, and
-      connector credentials before starting the service.
+      Edit the config file to set your MVGC_ADMIN_TOKEN and connector
+      credentials before starting the service. No external database is
+      required -- durable state is stored at
+        #{var}/mvgc/mvgc.db
 
       To start mvgc-gateway now and restart at login:
         brew services start mvgc-gateway
@@ -95,7 +97,8 @@ class MvgcGateway < Formula
     error_log_path var/"log/mvgc/gateway-error.log"
     environment_variables MVGC_CONFIG: etc/"mvgc/mvgc.yaml",
                           MVGC_CREDENTIALS_DIR: var/"mvgc/configs/credentials",
-                          MVGC_WORKLOADS_DIR: var/"mvgc/configs/workloads"
+                          MVGC_WORKLOADS_DIR: var/"mvgc/configs/workloads",
+                          MVGC_BOLT_DB_PATH: var/"mvgc/mvgc.db"
   end
 
   test do
