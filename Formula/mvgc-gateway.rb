@@ -5,13 +5,13 @@
 class MvgcGateway < Formula
   desc "Axemere AI Gateway — self-hosted AI API governance gateway"
   homepage "https://axemere.ai"
-  version "1.10.7"
+  version "1.10.9"
   license "Proprietary"
   depends_on :macos
 
   if Hardware::CPU.arm?
-    url "https://github.com/Axemere-LLC/mvgc-releases/releases/download/v1.10.7/mvgc-gateway_1.10.7_darwin_arm64.tar.gz"
-    sha256 "916d43e88c78cf15a51a6d4941055afad5495f640edd79dc8e0f9f79224f81f4"
+    url "https://github.com/Axemere-LLC/mvgc-releases/releases/download/v1.10.9/mvgc-gateway_1.10.9_darwin_arm64.tar.gz"
+    sha256 "438481b894fc11f3d53b37b14f5843a2a06478713ce87f9693f5a5a5e65259c3"
 
     define_method(:install) do
       bin.install "mvgc-gateway"
